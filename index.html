@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Corazón 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --caramel: #c68642;
+    --caramel-light: #e8a96a;
+    --chocolate: #3d1c02;
+    --choco-mid: #7b3f00;
+    --pink: #f4a7b9;
+    --pink-deep: #e8637a;
+    --cream: #fff8f0;
+    --gold: #f0c060;
+    --rose: #ff6b8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--chocolate);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart-float {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    font-size: 1.2rem;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    background: linear-gradient(135deg, var(--chocolate) 0%, var(--choco-mid) 100%);
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(61,28,2,0.4);
+  }
+
+  .nav-brand {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.3rem;
+    list-style: none;
+  }
+
+  .nav-links li a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.4rem 0.6rem;
+    border-radius: 20px;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .nav-links li a .nav-icon { font-size: 1rem; }
+  .nav-links li a:hover, .nav-links li a.active {
+    background: var(--caramel);
+    color: white;
+  }
+
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 1.5rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  #inicio {
+    background: linear-gradient(160deg, #fff0e6 0%, #ffe4cc 50%, #ffd4b0 100%);
+    text-align: center;
+  }
+
+  .hero-emoji {
+    font-size: 5rem;
+    animation: pulse 2s ease-in-out infinite;
+    display: block;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(244,167,185,0.6));
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .hero-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: var(--chocolate);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title span {
+    color: var(--pink-deep);
+  }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--choco-mid);
+    margin-bottom: 2rem;
+    opacity: 0.85;
+  }
+
+  .scroll-hint {
+    animation: bounce 1.5s ease-in-out infinite;
+    color: var(--caramel);
+    font-size: 1.5rem;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  #carta {
+    background: linear-gradient(160deg, #fff5ee 0%, #ffe8d6 100%);
+  }
+
+  .section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--pink-deep);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .carta-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem 1.8rem;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 10px 40px rgba(198,134,66,0.2);
+    border: 2px solid var(--pink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .carta-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+    opacity: 0.3;
+  }
+
+  .carta-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--choco-mid);
+    text-align: center;
+  }
+
+  .carta-text .name-highlight {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: var(--rose);
+    font-weight: 700;
+  }
+
+  .carta-firma {
+    text-align: right;
+    margin-top: 1.5rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--caramel);
+  }
+
+  #cosas {
+    background: linear-gradient(160deg, #3d1c02 0%, #7b3f00 100%);
+    color: var(--cream);
+  }
+
+  #cosas .section-title { color: var(--gold); }
+
+  .cosas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .cosa-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(240,192,96,0.3);
+    border-radius: 18px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+    backdrop-filter: blur(4px);
+  }
+
+  .cosa-card:hover {
+    background: rgba(240,192,96,0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .cosa-icon { font-size: 2.2rem; display: block; margin-bottom: 0.5rem; }
+  .cosa-title { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--gold); }
+  .cosa-desc { font-size: 0.75rem; color: rgba(255,248,240,0.7); margin-top: 0.3rem; }
+
+  #juego {
+    background: linear-gradient(160deg, #ffe4f0 0%, #ffc8d8 100%);
+  }
+
+  .game-container {
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .game-desc {
+    font-size: 0.9rem;
+    color: var(--choco-mid);
+    margin-bottom: 1.5rem;
+  }
+
+  #gameCanvas {
+    border-radius: 20px;
+    border: 3px solid var(--pink-deep);
+    box-shadow: 0 8px 30px rgba(232,99,122,0.3);
+    cursor: pointer;
+    max-width: 100%;
+    touch-action: none;
+  }
+
+  .game-score {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--pink-deep);
+    margin: 0.8rem 0;
+  }
+
+  .btn-game {
+    background: linear-gradient(135deg, var(--rose), var(--pink-deep));
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255,107,138,0.4);
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-game:hover { transform: scale(1.05); }
+
+  /* MENSAJE FINAL */
+  #final {
+    background: linear-gradient(160deg, var(--chocolate) 0%, #5c2900 100%);
+    color: var(--cream);
+    text-align: center;
+  }
+
+  #final .section-title { color: var(--gold); }
+
+  .final-hearts {
+    font-size: 3rem;
+    animation: pulse 1.5s ease-in-out infinite;
+    display: block;
+    margin: 1rem 0;
+  }
+
+  .final-msg {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 340px;
+    color: rgba(255,248,240,0.9);
+    margin-bottom: 1.5rem;
+  }
+
+  .salsa-btn {
+    background: linear-gradient(135deg, var(--caramel), var(--gold));
+    color: var(--chocolate);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 40px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(198,134,66,0.4);
+    transition: all 0.3s;
+  }
+
+  .salsa-btn:hover { transform: scale(1.07) rotate(-1deg); }
+
+  .salsa-dancing {
+    display: none;
+    font-size: 4rem;
+    animation: dance 0.5s ease-in-out infinite alternate;
+    margin-top: 1rem;
+  }
+
+  @keyframes dance {
+    0% { transform: rotate(-15deg) scale(1); }
+    100% { transform: rotate(15deg) scale(1.1); }
+  }
+
+ 
+  .music-player {
+    position: fixed;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, var(--chocolate), var(--choco-mid));
+    border-radius: 40px;
+    padding: 0.6rem 1.2rem 0.6rem 0.8rem;
+    box-shadow: 0 6px 24px rgba(61,28,2,0.5);
+    border: 1.5px solid var(--gold);
+    transition: all 0.3s;
+  }
+  .music-btn {
+    background: var(--gold);
+    border: none;
+    border-radius: 50%;
+    width: 38px; height: 38px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .music-btn:hover { transform: scale(1.1); }
+  .music-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .music-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .music-artist {
+    color: rgba(255,248,240,0.7);
+    font-size: 0.65rem;
+  }
+  .music-note {
+    font-size: 1rem;
+    animation: noteBounce 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes noteBounce {
+    0% { transform: translateY(0) rotate(-10deg); }
+    100% { transform: translateY(-4px) rotate(10deg); }
+  }
+
+  @media (max-width: 360px) {
+    .cosas-grid { grid-template-columns: 1fr; }
+    .nav-links li a span.nav-text { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<audio id="salsaAudio" loop>
+  <source src="Siempre.mp3" type="audio/mpeg">
+</audio>
+<div class="music-player" id="musicPlayer">
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶️</button>
+  <div class="music-info">
+    <span class="music-title">Siempre Seré 🌺</span>
+    <span class="music-artist">Para mi linda muñeca 👉👈</span>
+  </div>
+  <span class="music-note">🎶</span>
+</div>
+
+<nav>
+  <div class="nav-brand">💕 Niurka</div>
+  <ul class="nav-links">
+    <li><a href="#inicio" class="active"><span class="nav-icon">🌸</span><span class="nav-text" style="font-size:0.65rem">Inicio</span></a></li>
+    <li><a href="#carta"><span class="nav-icon">💌</span><span class="nav-text" style="font-size:0.65rem">Carta</span></a></li>
+    <li><a href="#cosas"><span class="nav-icon">✨</span><span class="nav-text" style="font-size:0.65rem">Tú</span></a></li>
+    <li><a href="#juego"><span class="nav-icon">🎮</span><span class="nav-text" style="font-size:0.65rem">Juego</span></a></li>
+    <li><a href="#final"><span class="nav-icon">🎶</span><span class="nav-text" style="font-size:0.65rem">Amor</span></a></li>
+  </ul>
+</nav>
+
+<section id="inicio">
+  <span class="hero-emoji">🌺</span>
+  <h1 class="hero-title">Hola,<br><span>mi Corazón</span></h1>
+  <p class="hero-sub">Esta noche le quise enviar esto, se que esta es su musica favorita jeje 🌸</p>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<section id="carta">
+  <h2 class="section-title">💌 Una cartita para ti</h2>
+  <div class="carta-card">
+    <p class="carta-text">
+      Hola, <span class="name-highlight">cielito buenas noches ando de nuevo por aqui jjeje ☺️</span>...<br><br>
+      Hay personas que entran a tu vida y la llenan de color, de calor, de esas sonrisas que no puedes evitar.
+      Tú eres una de esas personas.<br><br>
+      Tus ojitos, tu canelita hermosa, tu forma de ser... todo en ti me parece mágico.<br><br>
+      Solo quería que supieras que esta noche, y cada noche, me alegra tenerte cerca, 
+      <span class="name-highlight">nena</span> 🌸
+    </p>
+    <div class="carta-firma">Con todo mi cariño 💛</div>
+  </div>
+</section>
+
+<section id="cosas">
+  <h2 class="section-title">✨ Lo que me encanta de ti</h2>
+  <div class="cosas-grid">
+    <div class="cosa-card">
+      <span class="cosa-icon">👀</span>
+      <div class="cosa-title">Tus ojitos</div>
+      <div class="cosa-desc">Esos que me dicen todo sin palabras</div>
+    </div>
+    <div class="cosa-card">
+      <span class="cosa-icon">🍂</span>
+      <div class="cosa-title">Tu canelita</div>
+      <div class="cosa-desc">Preciosa, cálida, perfecta</div>
+    </div>
+    <div class="cosa-card">
+      <span class="cosa-icon">🍫</span>
+      <div class="cosa-title">Tu gusto</div>
+      <div class="cosa-desc">Chocolate... igual que tú, irresistible 🥰</div>
+    </div>
+    <div class="cosa-card">
+      <span class="cosa-icon">💃</span>
+      <div class="cosa-title">Tu salsa</div>
+      <div class="cosa-desc">Me derritiria con cada movimiento cuando baile a su lado, y apreciar su hermosa sonrisa 🥰</div>
+    </div>
+    <div class="cosa-card" style="grid-column: span 2;">
+      <span class="cosa-icon">💖</span>
+      <div class="cosa-title">Tú siendo tú</div>
+      <div class="cosa-desc">Lo mejor que existe, mi niña bonita</div>
+    </div>
+  </div>
+</section>
+
+<section id="juego">
+  <h2 class="section-title">🎮 Atrapa los corazones</h2>
+  <div class="game-container">
+    <p class="game-desc">¡Toca los corazones que caen para ti nena jeje! 💕<br>Tienes 30 segundos 🍫</p>
+    <div class="game-score">Corazones: <span id="score">0</span> 💕 | Tiempo: <span id="timer">30</span>s</div>
+    <canvas id="gameCanvas" width="340" height="360"></canvas>
+    <br>
+    <button class="btn-game" id="startBtn" onclick="startGame()">¡Atrapar! 💖</button>
+    <div id="gameMsg" style="margin-top:1rem; font-family:'Dancing Script',cursive; font-size:1.2rem; color:#e8637a; min-height:2rem;"></div>
+  </div>
+</section>
+
+<section id="final">
+  <h2 class="section-title">🎶 ¡A bailar, linda!</h2>
+  <span class="final-hearts">🌺</span>
+  <p class="final-msg">
+    Porque tú y la salsa son dos cosas que alegran el alma...<br>
+    Esta noche es para ti, <strong style="color:var(--gold)">mi niña</strong>.<br>
+    ✨
+  </p>
+  <button class="salsa-btn" onclick="bailar()">¡La quiero 🥰! </button>
+  <div class="salsa-dancing" id="salsaDance">😽💕🎶🌺👉👈</div>
+</section>
+
+<script>
+  
+  const audio = document.getElementById('salsaAudio');
+  const musicBtn = document.getElementById('musicBtn');
+  let playing = false;
+  function toggleMusic() {
+    if(!playing) {
+      audio.play().then(() => {
+        playing = true;
+        musicBtn.textContent = '⏸️';
+      }).catch(() => {
+        musicBtn.textContent = '🎵';
+      });
+    } else {
+      audio.pause();
+      playing = false;
+      musicBtn.textContent = '▶️';
+    }
+  }
+
+  const heartsBg = document.getElementById('heartsBg');
+  const heartEmojis = ['💕','💖','🌸','✨','🍫','💛','🌺','💗'];
+  for(let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.left = Math.random()*100+'%';
+    h.style.animationDuration = (6 + Math.random()*8)+'s';
+    h.style.animationDelay = (Math.random()*8)+'s';
+    h.style.fontSize = (0.8 + Math.random()*1.2)+'rem';
+    heartsBg.appendChild(h);
+  }
+
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if(window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // GAME
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  // Responsive canvas
+  function resizeCanvas() {
+    const maxW = Math.min(340, window.innerWidth - 40);
+    canvas.style.width = maxW + 'px';
+    canvas.style.height = (maxW * 360/340) + 'px';
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  let hearts = [], score = 0, timeLeft = 30, gameActive = false, gameInterval, timerInterval;
+  const msgs = ["¡Bien, linda! 💕","¡Eso es! 🌸","¡Hermosa! 💖","¡Tú puedes, cielito jiji! 🍫","¡lo hizo bien nena 😽! ✨"];
+
+  function startGame() {
+    hearts = []; score = 0; timeLeft = 30; gameActive = true;
+    document.getElementById('score').textContent = '0';
+    document.getElementById('timer').textContent = '30';
+    document.getElementById('gameMsg').textContent = '';
+    document.getElementById('startBtn').style.display = 'none';
+    clearInterval(gameInterval);
+    clearInterval(timerInterval);
+    gameInterval = setInterval(spawnAndDraw, 40);
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      document.getElementById('timer').textContent = timeLeft;
+      if(timeLeft <= 0) endGame();
+    }, 1000);
+    requestAnimationFrame(gameLoop);
+  }
+
+  function spawnAndDraw() {
+    if(Math.random() < 0.04) {
+      hearts.push({
+        x: 20 + Math.random()*(canvas.width-40),
+        y: -20,
+        speed: 0.5 + Math.random()*0.9,
+        size: 20 + Math.random()*18,
+        emoji: ['💕','💖','🌸','🍫','💛'][Math.floor(Math.random()*5)],
+        caught: false
+      });
+    }
+  }
+
+  function gameLoop() {
+    if(!gameActive) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // background
+    const bg = ctx.createLinearGradient(0,0,0,canvas.height);
+    bg.addColorStop(0,'#ffe4f0');
+    bg.addColorStop(1,'#ffc8d8');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    hearts.forEach((h, i) => {
+      if(!h.caught) {
+        h.y += h.speed;
+        ctx.font = h.size+'px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(h.emoji, h.x, h.y);
+      }
+    });
+    hearts = hearts.filter(h => h.y < canvas.height + 30 && !h.caught);
+    requestAnimationFrame(gameLoop);
+  }
+
+  function getPos(e, canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    if(e.touches) {
+      return {
+        x: (e.touches[0].clientX - rect.left) * scaleX,
+        y: (e.touches[0].clientY - rect.top) * scaleY
+      };
+    }
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY
+    };
+  }
+
+  function catchHeart(e) {
+    if(!gameActive) return;
+    const pos = getPos(e, canvas);
+    hearts.forEach(h => {
+      if(!h.caught && Math.abs(h.x - pos.x) < h.size && Math.abs(h.y - pos.y) < h.size) {
+        h.caught = true;
+        score++;
+        document.getElementById('score').textContent = score;
+        if(score % 5 === 0) document.getElementById('gameMsg').textContent = msgs[Math.floor(Math.random()*msgs.length)];
+      }
+    });
+  }
+
+  canvas.addEventListener('click', catchHeart);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); catchHeart(e); }, {passive:false});
+
+  function endGame() {
+    gameActive = false;
+    clearInterval(gameInterval);
+    clearInterval(timerInterval);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const bg = ctx.createLinearGradient(0,0,0,canvas.height);
+    bg.addColorStop(0,'#ffe4f0');
+    bg.addColorStop(1,'#ffc8d8');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.textAlign = 'center';
+    ctx.font = '3rem serif';
+    ctx.fillText('💕', canvas.width/2, canvas.height/2 - 40);
+    ctx.fillStyle = '#7b3f00';
+    ctx.font = 'bold 1.1rem Nunito, sans-serif';
+    ctx.fillText(`¡Atrapaste ${score} corazones!`, canvas.width/2, canvas.height/2 + 10);
+    ctx.font = '0.85rem Nunito, sans-serif';
+    let finalMsg = score >= 20 ? '¡Eres increíble, nena! 🌸' : score >= 10 ? '¡Qué linda eres! 💖' : '¡Muy bien, corazón! 💕';
+    ctx.fillText(finalMsg, canvas.width/2, canvas.height/2 + 40);
+    document.getElementById('startBtn').textContent = '¡Otra vez! 💖';
+    document.getElementById('startBtn').style.display = 'inline-block';
+  }
+
+  function bailar() {
+    const d = document.getElementById('salsaDance');
+    d.style.display = 'block';
+    document.querySelector('.salsa-btn').textContent = '¡Así se baila! 🔥';
+    for(let i=0; i<10; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart-float';
+      h.textContent = ['💃','🕺','🎶','🌺','🔥','💕'][Math.floor(Math.random()*6)];
+      h.style.left = Math.random()*100+'%';
+      h.style.animationDuration = (3 + Math.random()*3)+'s';
+      h.style.fontSize = '2rem';
+      heartsBg.appendChild(h);
+    }
+  }
+</script>
+</body>
+</html>
